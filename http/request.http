@@ -1,0 +1,28 @@
+@baseUrl = http://localhost:3000/users
+@userId =
+
+### Create new user
+POST {{baseUrl}}/ HTTP/1.1
+Content-Type: application/json
+
+{
+  "email": "{{$random.email}}",
+  "name": "{{$random.name.firstName}}"
+}
+
+### Find all users
+GET {{baseUrl}}/ HTTP/1.1
+
+### Find by id
+GET {{baseUrl}}/{{userId}} HTTP/1.1
+
+### Update user by id
+PATCH {{baseUrl}}/{{userId}} HTTP/1.1
+Content-Type: application/json
+
+{
+  "email": "example5@example.com"
+}
+
+### Delete user by id
+DELETE {{baseUrl}}/{{userId}} HTTP/1.1
